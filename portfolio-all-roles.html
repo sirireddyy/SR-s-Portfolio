@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pathuri Sai Siri Reddy — Portfolio</title>
+<meta name="claude:search" content="Animated personal portfolio of a computer science student who builds software, data and AI projects. Every section moves: a cursor-reactive particle network in the hero, an orbiting roles ring in About, glowing project cards, a self-drawing timeline, counter-scrolling skill rows and a rotating globe in Contact. Dreamy indigo look with light and dark modes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1FC;--ink:#2A2447;--muted:#645D84;--line:rgba(106,90,190,.2);--accent:#6D5DD3;--accent2:#E0669A;--glass:rgba(255,255,255,.6);--glassline:rgba(255,255,255,.9);--k:#5B4BC4;--s:#1F8A6A;--n:#C2437A;--dot:109,93,211;--btnink:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#100D26;--ink:#EEEBFB;--muted:#AFA8D0;--line:rgba(190,178,255,.2);--accent:#A99BFF;--accent2:#FF8DBB;--glass:rgba(40,34,82,.55);--glassline:rgba(190,178,255,.25);--k:#B7AAFF;--s:#7FE0B5;--n:#FFB3D1;--dot:169,155,255;--btnink:#100D26}}
+:root[data-theme="dark"]{--bg:#100D26;--ink:#EEEBFB;--muted:#AFA8D0;--line:rgba(190,178,255,.2);--accent:#A99BFF;--accent2:#FF8DBB;--glass:rgba(40,34,82,.55);--glassline:rgba(190,178,255,.25);--k:#B7AAFF;--s:#7FE0B5;--n:#FFB3D1;--dot:169,155,255;--btnink:#100D26}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 "DM Sans",system-ui,sans-serif;overflow-x:hidden}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+#prog{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:20}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative}
+header{padding:26px 0 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:Fraunces,Georgia,serif;font-size:1.15rem;position:relative;z-index:2}
+nav{display:flex;gap:22px;font:500 .95rem "DM Sans",sans-serif}
+nav a{color:var(--muted);text-decoration:none}nav a:hover{color:var(--ink)}
+.heroBox{position:relative;overflow:hidden;margin-top:-52px;padding-top:52px}
+#net{position:absolute;inset:0;width:100%;height:100%}
+.chips{position:absolute;inset:0;pointer-events:none}
+.chip{position:absolute;transition:transform .25s ease-out}
+.chip span{display:block;padding:6px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--glassline);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:500 13px "IBM Plex Mono",monospace;animation:bob 6s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-16px) rotate(2deg)}}
+.hero{position:relative;padding:76px 0 64px;display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
+h1{font-family:Fraunces,Georgia,serif;font-size:clamp(2.5rem,5.8vw,4.2rem);line-height:1.08;letter-spacing:-.02em;font-weight:300;margin:0 0 14px}
+.role{font:500 1.15rem "IBM Plex Mono",monospace;color:var(--accent);min-height:1.8em;margin:0 0 14px}
+.role:after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--accent);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lede{color:var(--muted);max-width:46ch;margin:0 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 24px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--glass);transition:transform .2s,border-color .2s}
+.btn.pri{background:linear-gradient(120deg,var(--accent),var(--accent2));color:var(--btnink);border-color:transparent}
+.btn:hover{transform:translateY(-3px);border-color:var(--accent)}
+.console{background:var(--glass);border:1px solid var(--glassline);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:22px;overflow:hidden;font:400 13.5px "IBM Plex Mono",monospace;box-shadow:0 30px 70px -30px rgba(90,70,190,.5)}
+.bar{display:flex;flex-wrap:wrap;gap:6px;padding:14px;border-bottom:1px solid var(--line)}
+.bar button{font:inherit;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.bar button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--btnink)}
+.stat{display:flex;justify-content:space-between;padding:10px 18px;color:var(--muted);border-bottom:1px solid var(--line)}
+.stat b{color:var(--s);font-weight:500}
+pre{margin:0;padding:18px;height:310px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.k{color:var(--k)}.s{color:var(--s)}.n{color:var(--n)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:8px 0 24px}
+.stats div{text-align:center;padding:22px 8px;border-radius:20px;background:var(--glass);border:1px solid var(--glassline)}
+.stats b{display:block;font:300 2.6rem/1.1 Fraunces,Georgia,serif;background:linear-gradient(120deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{color:var(--muted);font-size:.92rem}
+section{padding:64px 0}
+h2{font-family:Fraunces,Georgia,serif;font-size:2.1rem;letter-spacing:-.01em;margin:0 0 30px;font-weight:400}
+h3{font-family:Fraunces,Georgia,serif;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about p{max-width:52ch;margin:0 0 16px}
+.fit{list-style:none;padding:0;margin:20px 0 0}
+.fit li{padding:12px 0;border-top:1px solid var(--line);max-width:none}
+.fit b{display:block}.fit span{color:var(--muted);font-size:.95rem}
+.orbit{--R:150px;position:relative;width:calc(var(--R)*2);aspect-ratio:1;margin:auto}
+.orbit .ring{position:absolute;inset:0;border:1px dashed var(--line);border-radius:50%;animation:spin 30s linear infinite}
+.orbit .ring.b{inset:22%;animation-duration:20s;animation-direction:reverse}
+.orbit .core{position:absolute;inset:35%;border-radius:50%;display:grid;place-items:center;font:400 1.2rem Fraunces,Georgia,serif;color:var(--btnink);background:linear-gradient(130deg,var(--accent),var(--accent2));box-shadow:0 0 50px rgba(var(--dot),.5);animation:glow 3.2s ease-in-out infinite alternate}
+.orbit .nd{position:absolute;top:50%;left:50%;width:0;height:0;transform:rotate(var(--a)) translateX(var(--R))}
+.orbit .nd span{position:absolute;white-space:nowrap;padding:5px 13px;border-radius:999px;background:var(--glass);border:1px solid var(--glassline);font:500 13px "IBM Plex Mono",monospace;transform:translate(-50%,-50%) rotate(calc(-1*var(--a)));animation:unspin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes unspin{to{transform:translate(-50%,-50%) rotate(calc(-1*var(--a) - 360deg))}}
+@keyframes glow{to{box-shadow:0 0 80px rgba(var(--dot),.8);transform:scale(1.05)}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{--mx:50%;--my:50%;position:relative;overflow:hidden;padding:30px 28px 26px;border-radius:24px;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(var(--dot),.22),transparent 60%),var(--glass);border:1px solid var(--glassline);transition:transform .15s ease-out}
+.card:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent));background-size:200% 100%;animation:flow 4s linear infinite}
+@keyframes flow{to{background-position:-200% 0}}
+.card h3{margin:0 0 2px;font-size:1.3rem;line-height:1.25}
+.card .tag{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+.card p{margin:0 0 14px}
+.proof{display:inline-block;background:var(--glass);border:1px solid var(--glassline);border-radius:999px;padding:3px 12px;font-size:.84rem;font-weight:500;margin:0 6px 6px 0}
+.tl{position:relative;padding-left:36px}
+.tl:before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--accent),var(--accent2));transform:scaleY(0);transform-origin:top;transition:transform 1.8s ease}
+.tl.in:before{transform:scaleY(1)}
+.it{position:relative;margin-bottom:34px;max-width:70ch}
+.it:last-child{margin-bottom:0}
+.it:before{content:"";position:absolute;left:-36px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--dot),.55)}100%{box-shadow:0 0 0 14px rgba(var(--dot),0)}}
+.it h3{margin:0}.when{color:var(--muted);margin:2px 0 10px}
+ul{padding-left:20px;margin:0}li{margin-bottom:8px;max-width:60ch}
+.certs li{color:var(--muted)}
+.rows h4{margin:22px 0 10px;font-size:1rem}
+.mq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq div{display:flex;gap:10px;width:max-content;animation:slide 40s linear infinite}
+.mq.rev div{animation-direction:reverse;animation-duration:46s}
+.mq:hover div{animation-play-state:paused}
+.mq span{padding:8px 16px;border-radius:999px;background:var(--glass);border:1px solid var(--glassline);white-space:nowrap}
+@keyframes slide{to{transform:translateX(calc(-50% - 5px))}}
+#contact .two{align-items:center}
+.globeBox{display:grid;place-items:center}
+#globe{max-width:100%}
+.mail{font:300 clamp(1.4rem,3.4vw,2rem) Fraunces,Georgia,serif;word-break:break-word}
+footer p{margin:0 0 10px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:820px){.hero,.two,.grid{grid-template-columns:1fr}.hero{gap:32px}.stats{grid-template-columns:1fr 1fr}.chips{display:none}}
+@media(max-width:420px){.orbit{--R:118px}.orbit .nd span{font-size:12px;padding:4px 10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}.rv{opacity:1;transform:none;transition:none}.tl:before{transform:none;transition:none}.mq{mask-image:none;-webkit-mask-image:none}.mq div{width:auto;flex-wrap:wrap}.mq .dup{display:none}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div class="heroBox" id="top">
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="chips" aria-hidden="true">
+<div class="chip" data-d="26" style="top:16%;left:4%"><span>Software</span></div>
+<div class="chip" data-d="-18" style="top:62%;left:2%"><span>Data</span></div>
+<div class="chip" data-d="34" style="top:84%;left:36%"><span>Cloud</span></div>
+<div class="chip" data-d="-30" style="top:10%;left:44%"><span>AI</span></div>
+<div class="chip" data-d="20" style="top:46%;left:47%"><span>Teamwork</span></div>
+<div class="chip" data-d="-24" style="top:88%;left:84%"><span>Python</span></div>
+</div>
+<div class="wrap">
+<header><span>Sai Siri Reddy</span><nav aria-label="Sections"><a href="#about">About</a><a href="#work">Projects</a><a href="#journey">Journey</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav></header>
+<div class="hero">
+<div>
+<h1>Hi, I’m Sai Siri Reddy.</h1>
+<p class="role" id="role"></p>
+<p class="lede">Computer science student in Hyderabad who builds software, data and AI projects from first idea to deployment. I like clean systems, clear results and teams that ship.</p>
+<div class="btns"><a class="btn pri" href="#contact">Get in touch</a><a class="btn" href="#work">See my work</a></div>
+</div>
+<div class="console" role="region" aria-label="Live profile console">
+<div class="bar" id="bar"></div>
+<div class="stat"><span id="req">GET /about</span><b id="res">200 OK</b></div>
+<pre id="out" aria-live="off"></pre>
+</div>
+</div>
+</div>
+</div>
+
+<div class="wrap">
+<div class="stats rv">
+<div><b data-to="8.97" data-dec="2">0</b><span>CGPA out of 10</span></div>
+<div><b data-to="93.1" data-dec="1" data-suf="%">0</b><span>recall, JobShield AI</span></div>
+<div><b data-to="98.1" data-dec="1" data-suf="%">0</b><span>classifier accuracy</span></div>
+<div><b data-to="25" data-suf="%">0</b><span>faster ETL pipelines</span></div>
+</div>
+
+<section id="about"><div class="two">
+<div class="about rv"><h2>About</h2>
+<p>I’m a B.Tech student graduating in June 2027 with a strong base in Java, Python, SQL and data structures. I’ve built secure APIs, LLM workflows and machine learning systems, and I enjoy tracing a problem to its root cause.</p>
+<p>I’m comfortable across roles, so I’ve listed where I can contribute most.</p>
+<ul class="fit">
+<li><b>Software engineering</b><span>JWT-secured API on AWS EC2, Git workflows, unit and functional testing</span></li>
+<li><b>Data and analytics</b><span>Faster ETL pipelines, 8 Power BI and Excel dashboards</span></li>
+<li><b>AI and automation</b><span>LLM document extraction with schema-validated output</span></li>
+<li><b>Leadership</b><span>Led a student team through design and delivery of JobShield AI</span></li>
+</ul></div>
+<div class="orbit" aria-hidden="true"><div class="ring"><div class="nd" style="--a:0deg"><span>Software</span></div><div class="nd" style="--a:72deg"><span>Data</span></div><div class="nd" style="--a:144deg"><span>AI</span></div><div class="nd" style="--a:216deg"><span>Cloud</span></div><div class="nd" style="--a:288deg"><span>Teams</span></div></div><div class="ring b"></div><div class="core"><span id="coreWord">Build</span></div></div>
+</div></section>
+
+<section id="work">
+<h2 class="rv">Projects</h2>
+<div class="grid">
+<article class="card rv"><h3>InsightFlow</h3><div class="tag">Secure API for real-time event analytics</div><p>An asynchronous API on MySQL that takes in events with low latency and serves analytics behind JWT authentication. Deployed to AWS EC2 over SSH with shell scripts for setup and permissions.</p><span class="proof">JWT auth</span><span class="proof">MySQL</span><span class="proof">AWS EC2</span></article>
+<article class="card rv"><h3>LifePilot AI</h3><div class="tag">LLM document extraction and automation</div><p>Turns unstructured documents into structured records with agentic LLM workflows. Every response is checked against a strict schema, and malformed outputs are handled safely.</p><span class="proof">0% schema drift</span><span class="proof">CI/CD</span></article>
+<article class="card rv"><h3>JobShield AI</h3><div class="tag">Risk and anomaly detection platform</div><p>I led a student team that designed the architecture and built a platform to flag risky job postings, combining OCR with WHOIS verification.</p><span class="proof">93.1% recall</span><span class="proof">17,880 records</span><span class="proof">Team lead</span></article>
+<article class="card rv"><h3>Spam Guard and Leaf Disease Classification</h3><div class="tag">Machine learning classifiers</div><p>Benchmarked classifiers for text spam and plant disease images, backed by automated and functional tests for coverage and data integrity.</p><span class="proof">98.1% accuracy</span><span class="proof">92.8% F1</span></article>
+</div>
+</section>
+
+<section id="journey">
+<h2 class="rv">Journey</h2>
+<div class="tl rv">
+<div class="it"><h3>Data Science Intern, KODBUD</h3><p class="when">April to May 2026, remote</p>
+<ul><li>Sped up Python and SQL ETL pipelines by 25% by replacing loops with vectorized operations.</li><li>Tested and debugged preprocessing pipelines, traced issues to root cause, and wrote test plans and documentation.</li><li>Delivered 8 Power BI and Excel dashboards for teams across the company.</li></ul></div>
+<div class="it"><h3>Certifications</h3><p class="when">2026</p>
+<ul class="certs"><li>Python Essentials 1 and 2, Cisco Networking Academy</li><li>GenAI Powered Data Analytics, Tata (Forage)</li><li>Cyber Job Simulation, Deloitte Australia (Forage)</li><li>Data acquisition, EDA and visualisation, Accenture FutureSkills Prime</li><li>AI Fundamentals, IBM SkillsBuild</li></ul></div>
+<div class="it"><h3>B.Tech, Computer Science and Engineering</h3><p class="when">Malla Reddy Engineering College for Women, Hyderabad. Graduating June 2027. CGPA 8.97 / 10.</p></div>
+</div>
+</section>
+
+<section id="skills"><h2 class="rv">Skills</h2><div class="rows rv" id="rows"></div></section>
+
+<section id="contact"><div class="two">
+<div class="globeBox"><canvas id="globe" role="img" aria-label="Rotating globe marking Hyderabad, India"></canvas></div>
+<div class="rv"><h2>Let’s talk</h2>
+<p>Based in Hyderabad, India, and open to internships and roles anywhere. Whether it’s software, data or AI, I’d love to hear what you’re building.</p>
+<p><a class="mail" href="mailto:saisirireddy27@gmail.com">saisirireddy27@gmail.com</a></p>
+<p><a href="https://github.com/sirireddyy">GitHub</a></p>
+</div>
+</div></section>
+</div>
+
+<script>
+(function(){
+var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var D={about:{name:"Pathuri Sai Siri Reddy",studying:"B.Tech CSE, CGPA 8.97",graduates:"June 2027",location:"Hyderabad, India",can_do:["software","data","AI","team lead"]},
+projects:[{name:"InsightFlow",what:"JWT-secured event analytics API",deployed:"AWS EC2"},{name:"LifePilot AI",what:"LLM document extraction",schema_drift:"0%"},{name:"JobShield AI",what:"Risk and anomaly detection",recall:"93.1%"},{name:"Spam Guard",what:"Classifier benchmark",accuracy:"98.1%"}],
+experience:[{role:"Data Science Intern",company:"KODBUD",when:"Apr to May 2026",impact:["25% faster ETL","8 dashboards delivered"]}],
+skills:{software:["Java","Python","JavaScript","React"],data:["SQL","MySQL","MongoDB","Power BI"],ai:["LLM workflows","OCR","classifiers"],tools:["Git","AWS","Linux","Docker","CI/CD"]},
+contact:{email:"saisirireddy27@gmail.com",github:"github.com/sirireddyy",status:"open to internships and roles"}};
+var bar=document.getElementById("bar"),out=document.getElementById("out"),req=document.getElementById("req"),res=document.getElementById("res"),btns=[],auto=true,tick,keys=Object.keys(D),cur=0;
+function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function hl(o){return esc(JSON.stringify(o,null,2)).replace(/"([^"]+?)"(:)?|(\b\d+(\.\d+)?\b)/g,function(m,a,colon,num){if(num)return'<span class="n">'+num+'</span>';return colon?'<span class="k">"'+a+'"</span>:':'<span class="s">"'+a+'"</span>'})}
+function show(k,i){btns.forEach(function(b,j){b.setAttribute("aria-pressed",j===i?"true":"false")});
+req.textContent="GET /"+k;res.textContent="200 OK · "+(8+Math.floor(Math.random()*20))+" ms";
+var lines=hl(D[k]).split("\n");clearInterval(tick);out.innerHTML="";
+if(RM){out.innerHTML=lines.join("\n");return}
+var n=0;tick=setInterval(function(){n++;out.innerHTML=lines.slice(0,n).join("\n");if(n>=lines.length)clearInterval(tick)},45)}
+keys.forEach(function(k,i){var b=document.createElement("button");b.textContent="/"+k;b.setAttribute("aria-pressed","false");b.onclick=function(){auto=false;cur=i;show(k,i)};bar.appendChild(b);btns.push(b)});
+show(keys[0],0);
+if(!RM)setInterval(function(){if(!auto)return;cur=(cur+1)%keys.length;show(keys[cur],cur)},5200);
+/* typing role */
+var roles=["Software engineer","Data analyst","AI builder","Backend developer","Frontend developer","Team lead"],ri=0,ci=0,del=false,rEl=document.getElementById("role");
+function type(){var w=roles[ri];if(RM){rEl.textContent="Software, data and AI";return}
+ci+=del?-1:1;rEl.textContent=w.slice(0,ci);var d=del?35:75;
+if(!del&&ci===w.length){del=true;d=1500}else if(del&&ci===0){del=false;ri=(ri+1)%roles.length;d=350}
+setTimeout(type,d)}
+type();
+/* about core: cycling verbs */
+var cw=document.getElementById("coreWord"),vb=["Build","Analyze","Automate","Lead","Ship"],vi=0;
+if(!RM){cw.style.transition="opacity .35s";setInterval(function(){cw.style.opacity=0;setTimeout(function(){vi=(vi+1)%vb.length;cw.textContent=vb[vi];cw.style.opacity=1},350)},2200)}
+/* skill rows */
+var SK=[["Software",["Java","Python","JavaScript","TypeScript","React","Node.js","Flask","Django","REST APIs","JWT","DSA"]],["Data and AI",["SQL","MySQL","MongoDB","Query optimization","Schema design","ETL","Power BI","Excel","LLM workflows","OCR","Classifiers","EDA"]],["Cloud and delivery",["Git","Pull requests","AWS EC2","AWS S3","Linux","Shell scripting","Docker basics","CI/CD","Postman","Unit testing","Root-cause analysis","Documentation"]]],rh="";
+SK.forEach(function(g,i){var a=g[1].map(function(s){return"<span>"+s+"</span>"}).join(""),b=g[1].map(function(s){return"<span>"+s+"</span>"}).join("");
+rh+='<h4>'+g[0]+'</h4><div class="mq'+(i%2?" rev":"")+'"><div>'+a+'<span class="dup" hidden></span>'+g[1].map(function(s){return'<span class="dup" aria-hidden="true">'+s+"</span>"}).join("")+"</div></div>"});
+document.getElementById("rows").innerHTML=rh;
+/* particle network */
+var cv=document.getElementById("net"),cx=cv.getContext("2d"),box=document.getElementById("top"),P=[],W,H,mx=-999,my=-999,col;
+function size(){var r=box.getBoundingClientRect();W=cv.width=r.width;H=cv.height=r.height;col=getComputedStyle(document.documentElement).getPropertyValue("--dot").trim();
+var n=Math.min(70,Math.floor(W*H/16000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4})}
+function frame(){cx.clearRect(0,0,W,H);
+P.forEach(function(p){if(!RM){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+var dx=p.x-mx,dy=p.y-my,d=Math.sqrt(dx*dx+dy*dy);if(d<120){p.x+=dx/d*1.6;p.y+=dy/d*1.6}}
+cx.fillStyle="rgba("+col+",.8)";cx.beginPath();cx.arc(p.x,p.y,2,0,6.3);cx.fill()});
+for(var i=0;i<P.length;i++)for(var j=i+1;j<P.length;j++){var dx=P[i].x-P[j].x,dy=P[i].y-P[j].y,d=dx*dx+dy*dy;
+if(d<14400){cx.strokeStyle="rgba("+col+","+(.35*(1-d/14400))+")";cx.beginPath();cx.moveTo(P[i].x,P[i].y);cx.lineTo(P[j].x,P[j].y);cx.stroke()}}
+if(!RM)requestAnimationFrame(frame)}
+size();frame();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){setTimeout(function(){size();if(RM)frame();gsize()},60)});
+box.addEventListener("pointermove",function(e){var r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;
+if(!RM)[].forEach.call(document.querySelectorAll(".chip"),function(c){var d=+c.dataset.d;c.style.transform="translate("+((mx/W-.5)*d)+"px,"+((my/H-.5)*d)+"px)"})});
+box.addEventListener("pointerleave",function(){mx=my=-999});
+/* globe */
+var gc=document.getElementById("globe"),g=gc.getContext("2d"),S=300,G=[],rot=2.2,gt=0,running=false,vis=false,N=1100,i;
+for(i=0;i<N;i++){var y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),th=i*2.39996;G.push([Math.cos(th)*r,y,Math.sin(th)*r])}
+function gsize(){S=Math.min(gc.parentNode.clientWidth||300,400);var d=devicePixelRatio||1;gc.style.width=gc.style.height=S+"px";gc.width=gc.height=S*d;g.setTransform(d,0,0,d,0,0);if(!running)gdraw()}
+function proj(v,T){var c=Math.cos(rot),s=Math.sin(rot),x=v[0]*c+v[2]*s,z=-v[0]*s+v[2]*c,ct=Math.cos(.42),st=Math.sin(.42),y=v[1]*ct-z*st;z=v[1]*st+z*ct;return[x,y,z]}
+function gdraw(){var R=S*.36,m=S/2,c=getComputedStyle(document.documentElement).getPropertyValue("--dot").trim();g.clearRect(0,0,S,S);
+var gr=g.createRadialGradient(m,m,R*.6,m,m,R*1.5);gr.addColorStop(0,"rgba("+c+",.22)");gr.addColorStop(1,"rgba("+c+",0)");g.fillStyle=gr;g.fillRect(0,0,S,S);
+G.forEach(function(v){var p=proj(v);if(p[2]>0){g.fillStyle="rgba("+c+","+(.18+.7*p[2])+")";g.beginPath();g.arc(m+p[0]*R,m-p[1]*R,1.5,0,6.3);g.fill()}});
+var la=17.4*Math.PI/180,lo=78.5*Math.PI/180,h=proj([Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo)]);
+if(h[2]>0){var px=m+h[0]*R,py=m-h[1]*R,k=(gt%1);g.strokeStyle="rgba(224,102,154,"+(1-k)+")";g.lineWidth=2;g.beginPath();g.arc(px,py,4+k*20,0,6.3);g.stroke();
+g.fillStyle="#E0669A";g.beginPath();g.arc(px,py,5,0,6.3);g.fill();g.fillStyle=getComputedStyle(document.body).color;g.font="500 13px 'IBM Plex Mono',monospace";g.fillText("Hyderabad",px+12,py+4)}
+var a=gt*1.4,sx=Math.cos(a)*R*1.5,sz=Math.sin(a);g.strokeStyle="rgba("+c+",.25)";g.lineWidth=1;g.beginPath();g.ellipse(m,m,R*1.5,R*.45,-.35,0,6.3);g.stroke();
+if(!(sz<0&&Math.abs(sx)<R*.9)){var ex=sx*Math.cos(-.35)-sz*R*.45*Math.sin(-.35),ey=sx*Math.sin(-.35)+sz*R*.45*Math.cos(-.35);g.fillStyle="rgba("+c+",1)";g.beginPath();g.arc(m+ex,m+ey,3.5,0,6.3);g.fill()}}
+function gloop(){gdraw();rot+=.004;gt+=.012;if(vis&&!RM)requestAnimationFrame(gloop);else running=false}
+gsize();addEventListener("resize",function(){gsize();size();if(RM)frame()});
+new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&!running&&!RM){running=true;gloop()}}).observe(gc);
+/* scroll: progress + reveal + counters */
+var pg=document.getElementById("prog");
+addEventListener("scroll",function(){var m=document.documentElement.scrollHeight-innerHeight;pg.style.width=(m>0?scrollY/m*100:0)+"%"},{passive:true});
+function count(el){var to=+el.dataset.to,dec=+el.dataset.dec||0,suf=el.dataset.suf||"";if(RM){el.textContent=to.toFixed(dec)+suf;return}
+var t0=performance.now();(function s(t){var p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,3);el.textContent=(to*e).toFixed(dec)+suf;if(p<1)requestAnimationFrame(s)})(t0)}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");[].forEach.call(e.target.querySelectorAll("[data-to]"),count);io.unobserve(e.target)}})},{threshold:.12});
+[].forEach.call(document.querySelectorAll(".rv"),function(el,i){el.style.transitionDelay=(i%2)*90+"ms";io.observe(el)});
+[].forEach.call(document.querySelectorAll(".card"),function(c){
+c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;c.style.setProperty("--mx",x+"px");c.style.setProperty("--my",y+"px");
+if(!RM)c.style.transform="perspective(800px) rotateX("+((.5-y/r.height)*8)+"deg) rotateY("+((x/r.width-.5)*8)+"deg) translateY(-4px)"});
+c.addEventListener("pointerleave",function(){c.style.transform=""})});
+})();
+</script>
+</body>
+</html>
